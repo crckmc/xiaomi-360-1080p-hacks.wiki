@@ -1,6 +1,4 @@
-Welcome to the xiaomi-360-1080p-hacks wiki!
-
-Flash layout:
+## Flash layout:
 
 0x000000000000-0x000000050000 : "BOOT"
 size= 0x50000
@@ -25,12 +23,16 @@ size= 0x10000
 size= 0x10000
 
 
-Manually flashing the tf_recovery.img from sd-card:
+## Manually flashing the tf_recovery.img from sd-card:
 
-`fatload mmc 0:1 0x21000000 tf_recovery.img.bak`
-`sf probe`
-`sf erase 0x50000 0xf90000`
-`sf write 0x21000000 0x50000 0xf90000`
+`fatload mmc 0:1 0x21000000 tf_recovery.img` //load to ram
+
+`sf probe` //probe flash chip
+
+`sf erase 0x50000 0xf90000`  //erase flash starting after uboot
+
+`sf write 0x21000000 0x50000 0xf90000` //write ram contents to flash
+
 `reset`
 
 
